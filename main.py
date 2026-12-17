@@ -8,6 +8,7 @@ ENTRY = """Perfect Iced Matcha Latte (1 glass)
 Tip: 75°C, never boiling, keeps matcha sweet not bitter; 1:15 matcha-to-water stays strong under milk."""
 
 def main():
+    assert 1 <= len(ENTRY) <= 500, "entry must fit the 1-500 character gate"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
